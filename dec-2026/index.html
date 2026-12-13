@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Come work with me at NVIDIA Israel">
+<meta property="og:description" content="98 open roles in Tel Aviv, Yokneam, Ra'anana and Tel Hai, searchable by area and city.">
+<meta property="og:type" content="website">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Come Work With Me</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Open roles at NVIDIA Israel, shared by an employee who can refer you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one readable column. Personal intro, sticky filter bar, top picks, then every role grouped by area as scannable rows. */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --fg: #141821;
+  --muted: #5b6372;
+  --line: #e1e4ea;
+  --accent: #2b55d6;
+  --accent-soft: #e8eefc;
+  --pick: #a35d00;
+  --pick-soft: #fbf1e2;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1218; --surface: #171b23; --fg: #e7eaf0; --muted: #9aa3b2; --line: #272d38;
+    --accent: #87a3ff; --accent-soft: #1d2640; --pick: #f0b25c; --pick-soft: #2c2315;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1218; --surface: #171b23; --fg: #e7eaf0; --muted: #9aa3b2; --line: #272d38;
+  --accent: #87a3ff; --accent-soft: #1d2640; --pick: #f0b25c; --pick-soft: #2c2315;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg);
+}
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Intro */
+header.intro { padding-block: 48px 28px; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted); margin: 0 0 14px;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(30px, 6vw, 46px); line-height: 1.08; letter-spacing: -0.02em;
+  margin: 0 0 18px; text-wrap: balance;
+}
+.lede { max-width: 62ch; margin: 0 0 22px; color: var(--fg); font-size: 16.5px; }
+.how {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  margin: 0; padding: 0; list-style: none;
+}
+.how li {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; min-width: 0;
+}
+.how .step { font-family: var(--font-mono); font-size: 12px; color: var(--accent); display: block; margin-bottom: 4px; }
+.how strong { display: block; font-weight: 600; margin-bottom: 2px; }
+.how span.txt { color: var(--muted); font-size: 14px; }
+
+/* Filter bar */
+.filters {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.filters .wrap { display: flex; flex-direction: column; gap: 10px; padding-block: 12px; }
+.search {
+  width: 100%; font: inherit; font-size: 16px; color: var(--fg);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px;
+}
+.search::placeholder { color: var(--muted); }
+.search:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+  color: var(--muted); background: transparent; border: 1px solid var(--line);
+  border-radius: 999px; padding: 5px 11px; white-space: nowrap;
+}
+.chip:hover { color: var(--fg); border-color: var(--muted); }
+.chip[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.chip .n { font-family: var(--font-mono); font-size: 11px; opacity: 0.75; margin-left: 4px; }
+.count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Lists */
+main { padding-block: 24px 56px; display: flex; flex-direction: column; gap: 32px; }
+section h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 19px; letter-spacing: -0.01em;
+  margin: 0 0 10px; display: flex; align-items: baseline; gap: 8px;
+}
+section h2 .n { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-weight: 400; }
+.sub { color: var(--muted); font-size: 14px; margin: -4px 0 12px; }
+.list {
+  list-style: none; margin: 0; padding: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden;
+}
+.list li + li { border-top: 1px solid var(--line); }
+.role {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px;
+  padding: 13px 16px; color: inherit; text-decoration: none;
+}
+.role:hover { background: var(--accent-soft); }
+.role:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.role .title { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.role .meta {
+  grid-column: 1; display: flex; flex-wrap: wrap; gap: 4px 12px;
+  font-size: 13px; color: var(--muted);
+}
+.role .jr { font-family: var(--font-mono); font-size: 12px; }
+.role .go {
+  grid-column: 2; grid-row: 1 / span 2; font-size: 13px; font-weight: 600; color: var(--accent);
+  white-space: nowrap;
+}
+.role .go::after { content: " \2197"; }
+.picks .list { border-color: color-mix(in srgb, var(--pick) 35%, var(--line)); }
+.tag {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--pick); background: var(--pick-soft); border-radius: 4px; padding: 1px 6px;
+}
+.empty {
+  text-align: center; color: var(--muted); padding: 40px 16px;
+  border: 1px dashed var(--line); border-radius: var(--radius);
+}
+.empty button {
+  font: inherit; color: var(--accent); background: none; border: 0; cursor: pointer;
+  text-decoration: underline; padding: 0;
+}
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 20px 36px; font-size: 13px; color: var(--muted); }
+footer p { margin: 0 0 6px; max-width: 70ch; }
+
+@media (max-width: 640px) {
+  header.intro { padding-block: 32px 20px; }
+  .how { grid-template-columns: minmax(0, 1fr); }
+  .role .go { font-size: 0; }
+  .role .go::after { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="intro">
+  <div class="wrap">
+    <p class="eyebrow">Open roles · Israel · updated Dec 13, 2026</p>
+    <h1>Come work with me at NVIDIA Israel</h1>
+    <p class="lede">I work at NVIDIA in Israel, and the teams around me are hiring. These are <strong id="total">98</strong> roles open right now in Tel Aviv, Yokneam, Ra'anana and Tel Hai. Every link opens the official job posting.</p>
+    <ol class="how">
+      <li><span class="step">Step 1</span><strong>Find a role</strong><span class="txt">Search by title, or filter by area and city.</span></li>
+      <li><span class="step">Step 2</span><strong>Apply through the link</strong><span class="txt">It opens the posting on NVIDIA's careers site.</span></li>
+    </ol>
+  </div>
+</header>
+
+<div class="filters">
+  <div class="wrap">
+    <input id="q" class="search" type="search" placeholder="Search roles, for example: verification, DOCA, JR2029870" aria-label="Search roles" autocomplete="off">
+    <div class="chips" id="areas" role="group" aria-label="Filter by area"></div>
+    <div class="chips" id="cities" role="group" aria-label="Filter by city"></div>
+    <div class="count" id="count" aria-live="polite"></div>
+  </div>
+</div>
+
+<main class="wrap" id="main"></main>
+
+<footer>
+  <div class="wrap">
+    <p>A personal page by an NVIDIA employee. This is not an official NVIDIA site, and the official postings live on NVIDIA's careers site.</p>
+    <p>All links were checked open on December 13, 2026. Roles fill quickly, so a posting may close before this page is updated.</p>
+  </div>
+</footer>
+
+<script id="jobs" type="application/json">[{"jr":"JR2026898","t":"Senior Software Technical Program Manager","loc":"Yokneam","area":"Program, Product \u0026 Ops","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Software-Technical-Program-Manager_JR2026898?shared_id=0cb51859-9fa8-4de8-a050-472afa23877c"},{"jr":"JR2029097","t":"Senior SRE Engineer","loc":"Tel Aviv","area":"DevOps \u0026 SRE","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Senior-SRE-Engineer_JR2029097?shared_id=c12f663d-f896-4eea-a433-b84c524f4577"},{"jr":"JR2029993","t":"Software Verification Manager, Networking Switches, BSP and BMC","loc":"Yokneam","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Software-Verification-Manager--Networking-Switches--BSP-and-BMC_JR2029993?shared_id=3fc164f0-d777-4fab-987e-f9a5fed1df4e"},{"jr":"JR2031467","t":"Senior IC System Level Test Engineer","loc":"Yokneam","area":"Hardware \u0026 IC","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-IC-System-Level-Test-Engineer_JR2031467?shared_id=32f9d664-e97e-4786-9079-62e841c36d2f"},{"jr":"JR2012126","t":"Software Manager, ITPE","loc":"Yokneam","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Software-Manager--ITPE_JR2012126?shared_id=4415c578-ae59-4500-80c5-9c08bcc75dd1"},{"jr":"JR2027271","t":"Hardware Validation Engineer","loc":"Yokneam","area":"Hardware \u0026 IC","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Hardware-Validation-Engineer_JR2027271?shared_id=93facbc7-dec9-4c19-ad06-64b94970ec3b"},{"jr":"JR2029939","t":"Networking SW QA Engineer","loc":"Tel Hai","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Hai/Networking-SW-QA-Engineer_JR2029939?shared_id=212a33bb-19b2-46f7-a114-31c4baa3711b"},{"jr":"JR2030594","t":"QA Automation Engineer","loc":"Tel Hai","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Hai/QA-Automation-Engineer_JR2030594?shared_id=3c2f73be-acc7-46e8-a7dc-54e444a0aa22"},{"jr":"JR2030592","t":"Software QA Engineer","loc":"Yokneam","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Software-QA-Engineer_JR2030592?shared_id=75f45bd9-f608-4663-9419-13149d25cc97"},{"jr":"JR2029970","t":"Senior Process Engineer","loc":"Yokneam","area":"Hardware \u0026 IC","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Process-Engineer_JR2029970?shared_id=d6e7dec5-c973-4378-b557-05dd7dbd6537"},{"jr":"JR2030952","t":"Senior DevOps Engineer","loc":"Ra\u0027anana","area":"DevOps \u0026 SRE","f":4,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Raanana/Senior-DevOps-Engineer_JR2030952?shared_id=94138738-4b21-46ab-ad7c-28fd38569b88"},{"jr":"JR2005814","t":"Senior Software Technical Program Manager","loc":"Yokneam","area":"Program, Product \u0026 Ops","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Software-Technical-Program-Manager_JR2005814-1?shared_id=128406f3-bdcc-4cd4-ac90-a49e84982bc8"},{"jr":"JR2030820","t":"Director, Agent Security Engineering","loc":"Tel Aviv","area":"Security","f":9,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Director--Agent-Security-Engineering_JR2030820?shared_id=0e5445f1-84ba-4470-8d3f-10549d62d5d1"},{"jr":"JR2030558","t":"Senior DFT Design Engineer","loc":"Yokneam","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-DFT-Design-Engineer_JR2030558?shared_id=36f27d24-2be2-49c6-94fe-64c5111cb94a"},{"jr":"JR2029934","t":"Chip Design Verification Engineer","loc":"Yokneam","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Chip-Design-Verification-Engineer_JR2029934?shared_id=2c55754c-31b8-4223-8710-5c0efb0838b7"},{"jr":"JR2004997","t":"Senior Software Developer","loc":"Tel Aviv","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Senior-Software-Developer_JR2004997?shared_id=48a699fc-8149-4465-b248-5bf3d83c7ce3"},{"jr":"JR2030791","t":"Senior Software Solutions Architect, NVIS","loc":"Tel Aviv","area":"Architecture","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Senior-Software-Solutions-Architect--NVIS_JR2030791?shared_id=b2b0cf0c-15c2-44b3-bed8-7e2ac5f4e2c8"},{"jr":"JR2015895","t":"Senior AI Chip Design Engineer","loc":"Tel Aviv","area":"Chip Design \u0026 VLSI","f":7,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Senior-AI-Chip-Design-Engineer_JR2015895?shared_id=dc08f376-b76b-466e-99fb-91cc4ba4d20d"},{"jr":"JR2029759","t":"Senior Formal Verification Engineer","loc":"Tel Aviv","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Senior-Formal-Verification-Engineer_JR2029759?shared_id=11dd2a41-671e-4f4b-8718-f593bf7f1107"},{"jr":"JR2025270","t":"Senior Software Engineer, Chip Design","loc":"Yokneam","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Software-Engineer--Chip-Design_JR2025270?shared_id=639e8ab9-59fc-45a2-831c-a3d166ab9e4b"},{"jr":"JR2021923","t":"Chip Design Engineer","loc":"Tel Aviv","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Chip-Design-Engineer_JR2021923?shared_id=76c73bd9-76dc-478d-bdcc-7a0d14ba692c"},{"jr":"JR2021828","t":"Senior Chip Design Engineer","loc":"Tel Aviv","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Senior-Chip-Design-Engineer_JR2021828?shared_id=40004dcf-4ec5-4370-8800-2ee88b903dd7"},{"jr":"JR2030733","t":"Chip Design Verification Engineer","loc":"Tel Aviv","area":"Chip Design \u0026 VLSI","f":8,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Chip-Design-Verification-Engineer_JR2030733?shared_id=01244027-d500-4ccb-93ed-51118ee1a4f5"},{"jr":"JR2024950","t":"Senior Business Intelligence Analyst","loc":"Yokneam","area":"Program, Product \u0026 Ops","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Business-Intelligence-Analyst_JR2024950?shared_id=df39407a-5f70-484e-ad37-b419b678dd88"},{"jr":"JR2029584","t":"IC Package Reliability Engineer","loc":"Yokneam","area":"Hardware \u0026 IC","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/IC-Package-Reliability-Engineer_JR2029584?shared_id=6278b735-9aff-4312-bf0a-c960f727c922"},{"jr":"JR2030793","t":"Principal Software Architect","loc":"Tel Aviv","area":"Architecture","f":6,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Principal-Software-Architect_JR2030793?shared_id=b0dbfb14-e0ac-45fb-ac08-56a675feb47b"},{"jr":"JR2024413","t":"Senior Software Verification Engineer","loc":"Yokneam","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Software-Performance-Engineer_JR2024413?shared_id=9fa304e2-366a-4614-9657-2192200c490a"},{"jr":"JR2007890","t":"Senior Software Engineer, Networking","loc":"Yokneam","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Software-Engineer---Networking_JR2007890?shared_id=eeed751e-659c-41af-a986-0f9aea84648a"},{"jr":"JR2025271","t":"Senior AI Systems Engineer","loc":"Yokneam","area":"AI \u0026 ML","f":1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-AI-Systems-Engineer_JR2025271-1?shared_id=38881d13-fe12-4f27-afdd-61cd795fd244"},{"jr":"JR2027177","t":"Senior Mechanical Engineer, Manufacturing Development","loc":"Yokneam","area":"Hardware \u0026 IC","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Mechanical-Engineer--Manufacturing-Development_JR2027177-1?shared_id=ad8a08c8-fd09-4a0e-90ce-cc394920e7df"},{"jr":"JR2029719","t":"Hardware Network Engineer","loc":"Yokneam","area":"Hardware \u0026 IC","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Hardware-Network-Engineer_JR2029719?shared_id=2c589088-6513-4142-8280-6995ea6f8e81"},{"jr":"JR2030551","t":"Senior Engineer, Technical Project Lead","loc":"Yokneam","area":"Program, Product \u0026 Ops","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Engineer--Technical-Project-Lead_JR2030551?shared_id=3a100dc7-28b5-45db-9a93-046e4d5344f5"},{"jr":"JR2030087","t":"Senior NPI to Mass Production Engineer","loc":"Yokneam","area":"Hardware \u0026 IC","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-NPI-to-Mass-Production-Engineer_JR2030087?shared_id=bb8db23e-16c8-45a6-9bfe-91708e995c87"},{"jr":"JR2024516","t":"Senior Product Quality Manager","loc":"Yokneam","area":"Program, Product \u0026 Ops","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Product-Quality-Manager_JR2024516?shared_id=a7a1c7bf-0c94-424b-bf2c-14ec4ef1e6e6"},{"jr":"JR2024867","t":"Senior Product Quality and Reliability Engineer","loc":"Yokneam","area":"Hardware \u0026 IC","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Product-Quality-and-Reliability-Engineer_JR2024867?shared_id=7d3dcbbb-2e39-4f62-a76e-85feb932785b"},{"jr":"JR2030740","t":"Senior Software Developer, Networking","loc":"Yokneam","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Software-Developer---Networking_JR2030740?shared_id=b678c5c1-1742-4779-bcca-61af09daf236"},{"jr":"JR2030741","t":"Senior QA Automation Engineer, Network Simulation Platform","loc":"Yokneam","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-QA-Automation-Engineer--Network-Simulation-Platform_JR2030741?shared_id=33be9a8a-6f70-4bde-85f9-297e8a2a68d5"},{"jr":"JR2024517","t":"Senior Product Quality Manager","loc":"Yokneam","area":"Program, Product \u0026 Ops","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Product-Quality-Manager_JR2024517-1?shared_id=db871221-0277-4be5-bde1-78474a5e03f0"},{"jr":"JR2007250","t":"Senior System Software Architect, AI Networking","loc":"Yokneam","area":"Architecture","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-System-Software-Architect--AI-Networking_JR2007250?shared_id=e71bcad8-d9bb-4ba2-a0d6-77f39e4f067b"},{"jr":"JR2029293","t":"Software Technical Lead, BlueField Platform","loc":"Tel Aviv","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/BlueField-Platform-Technical-Lead_JR2029293?shared_id=ee5fa2f6-09f4-4701-8f4d-62498196096b"},{"jr":"JR2019516","t":"Senior AI Platform Engineer","loc":"Yokneam","area":"AI \u0026 ML","f":0,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-AI-Platform-Engineer_JR2019516?shared_id=d50c78c2-0da2-412b-8160-224d86b5ab3c"},{"jr":"JR2029308","t":"Manager, Software Verification","loc":"Ra\u0027anana","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Raanana/Manager--Software-Verification_JR2029308?shared_id=cdc6649c-a820-4337-b11a-5e20ace3ea04"},{"jr":"JR2019902","t":"Senior GPU Architect, Deep Learning","loc":"Tel Aviv","area":"Architecture","f":5,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Senior-GPU-Architect--Deep-Learning_JR2019902?shared_id=04ab4dbe-6415-4c7b-a787-8b11dc32c8b5"},{"jr":"JR2030312","t":"Senior System Software Performance Engineer","loc":"Tel Aviv","area":"Software","f":3,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Senior-System-Software-Performance-Engineer_JR2030312?shared_id=92b81c09-ec59-4523-8de3-bfc0e93cbc90"},{"jr":"JR2030144","t":"Senior Infrastructure ME Purchasing Specialist","loc":"Yokneam","area":"Program, Product \u0026 Ops","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Infrastructure-ME-Purchasing-Specialist_JR2030144?shared_id=4fcc58f7-4b8f-4e84-929f-7ca176a058a4"},{"jr":"JR2030599","t":"Software Engineer, NIC firmware","loc":"Yokneam","area":"Firmware","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Software-Engineer--NIC-firmware_JR2030599?shared_id=cdb00233-f58c-4d77-8187-331b7800b9a4"},{"jr":"JR2019532","t":"Manager, Networking Firmware","loc":"Yokneam","area":"Firmware","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Manager--Firmware-Verification-Infrastructure_JR2019532?shared_id=0dd5b983-5d94-4fcf-9f81-c2f2952c91a9"},{"jr":"JR2020149","t":"Product Engineering Change Analyst","loc":"Yokneam","area":"Program, Product \u0026 Ops","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Product-Engineering-Change-Analyst_JR2020149?shared_id=044adb18-ba89-456f-afff-41cae4352286"},{"jr":"JR2028030","t":"Senior Mechanical Engineer, CPO manufacturing","loc":"Yokneam","area":"Hardware \u0026 IC","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Mechanical-Engineer--CPO-manufacturing_JR2028030?shared_id=70dfbb97-eca0-46d2-b635-ea1ba9b690dc"},{"jr":"JR2028785","t":"Senior Chip NPI and MP Manufacturing Controller","loc":"Yokneam","area":"Program, Product \u0026 Ops","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Chip-NPI-and-MP-Manufacturing-Controller_JR2028785?shared_id=179679f2-0590-471e-83f5-0ff337145bd4"},{"jr":"JR2029007","t":"Senior Software Developer","loc":"Tel Hai","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Hai/Senior-Software-Developer_JR2029007?shared_id=09439e01-129a-4e5f-bffa-b81f52421563"},{"jr":"JR2028676","t":"Senior Software Engineer, DOCA HBN","loc":"Tel Aviv","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Senior-Software-Engineer--DOCA-HBN_JR2028676?shared_id=67522b16-3920-4faf-8147-f2d7788c4ac5"},{"jr":"JR2014087","t":"Senior SONiC Software Engineer, Python","loc":"Ra\u0027anana","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Raanana/Senior-SONiC-Software-Engineer---Python_JR2014087?shared_id=aa85c26b-8ac3-4584-9657-d5fa60e8f336"},{"jr":"JR2025266","t":"Senior Software Engineer, DOCA SDK","loc":"Yokneam","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Software-Engineer--DOCA-SDK_JR2025266?shared_id=9c099314-e109-4e1b-a3dd-b1fe0f795fc7"},{"jr":"JR2029286","t":"Principal Data Analytics and Machine Learning Engineer","loc":"Yokneam","area":"AI \u0026 ML","f":2,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Principal-Data-Analytics-and-Machine-Learning-Engineer_JR2029286?shared_id=dcd03a50-603c-4676-8736-fd110580bfad"},{"jr":"JR2029954","t":"Senior Mechanical Hardware Design Engineer, IC Product","loc":"Yokneam","area":"Hardware \u0026 IC","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Mechanical-Hardware-Design-Engineer--IC-Product_JR2029954?shared_id=d6c4b217-9c28-4fe1-b630-d6781863bd19"},{"jr":"JR2030222","t":"Senior Business Solution Architect, PLM","loc":"Tel Aviv","area":"Architecture","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Senior-Business-Solution-Architect---PLM_JR2030222-1?shared_id=2da8d365-d81e-4c7c-b7b6-03bd467cb4d9"},{"jr":"JR2030145","t":"Senior Infrastructure ME Test Board Manager","loc":"Yokneam","area":"Hardware \u0026 IC","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Infrastructure-ME-Test-Board-Manager_JR2030145?shared_id=6322a0c2-160a-4cd4-b2d3-d9ecca4129d8"},{"jr":"JR2008620","t":"Senior Software Engineer, SONiC Design Group","loc":"Ra\u0027anana","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Raanana/Senior-Software-Engineer---SONiC-Design-Group_JR2008620?shared_id=a3a1b2a0-db36-4fe6-908a-90415ca9e673"},{"jr":"JR2024932","t":"Senior Software Engineer, BlueField platform","loc":"Tel Aviv","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Senior-Software-Engineer--BlueField-platform_JR2024932?shared_id=122bc8ae-32b4-4d46-8668-c3b3eec8275d"},{"jr":"JR2029070","t":"Senior DevOps \u0026 Software Engineer","loc":"Yokneam","area":"DevOps \u0026 SRE","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-DevOps-Engineer_JR2029070?shared_id=678ca422-9ea4-4184-bba5-a0cbbd561fa4"},{"jr":"JR2029870","t":"Senior AI and LLM Solutions Software Engineer","loc":"Yokneam","area":"AI \u0026 ML","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-AI-and-LLM-Solutions-Software-Engineer_JR2029870?shared_id=03cb0e95-9460-40c1-86cf-33c3b6d0bb01"},{"jr":"JR2021383","t":"Hardware Failure Analysis Engineer, Physical Failure Analysis","loc":"Yokneam","area":"Hardware \u0026 IC","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Hardware-Failure-Analysis-Engineer---Physical-Failure-Analysis_JR2021383?shared_id=fbadf631-111f-4094-a7d7-a6eb9a3b653a"},{"jr":"JR2030555","t":"Senior Security Lead, DOCA","loc":"Yokneam","area":"Security","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Security-Lead--DOCA_JR2030555?shared_id=2b1d15e2-48a4-4222-a484-2a9344c1e7e5"},{"jr":"JR2029495","t":"Senior System Software Architect, AI Networking","loc":"Yokneam","area":"Architecture","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-System-Software-Architect--AI-Networking_JR2029495?shared_id=95576066-04ce-4bb2-87bd-4e08329ba4c1"},{"jr":"JR2030406","t":"Senior Program Manager, Networking Clusters","loc":"Yokneam","area":"Program, Product \u0026 Ops","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Program-Manager--Networking-Clusters_JR2030406?shared_id=9dd63807-07aa-4fb2-a10c-a3ebcb7ccc9c"},{"jr":"JR2024259","t":"Senior Network Engineer, Deployments","loc":"Yokneam","area":"DevOps \u0026 SRE","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Network-Engineer---Deployments_JR2024259?shared_id=7a3f606f-6cd6-46cb-8bbd-93abcb29a471"},{"jr":"JR2030089","t":"Senior Director, Integrated Circuit Product Engineering","loc":"Yokneam","area":"Program, Product \u0026 Ops","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Director--Integrated-Circuit-Product-Engineering_JR2030089?shared_id=fa397e8b-e644-4df6-a183-db07f6b92f14"},{"jr":"JR2030101","t":"Senior Technical Trainer and Content Developer, AI Compute Systems","loc":"Tel Aviv","area":"Program, Product \u0026 Ops","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Senior-Technical-Trainer-and-Content-Developer--AI-Compute-Systems_JR2030101?shared_id=f9aa99df-c8a7-4bd9-aa1d-43dfc8a32106"},{"jr":"JR2030397","t":"Senior Chip Architect","loc":"Yokneam","area":"Architecture","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Chip-Architect_JR2030397?shared_id=71e560be-5861-442a-b00b-49fa42f89909"},{"jr":"JR2029866","t":"SoC Clocks Design Automation Engineer","loc":"Tel Aviv","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/SoC-Clocks-Design-Automation-Engineer_JR2029866?shared_id=fa831ca1-a5a2-407f-be5a-147ad0d95be9"},{"jr":"JR2012230","t":"Senior Program Sourcing Manager, Operations","loc":"Yokneam","area":"Program, Product \u0026 Ops","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Program-Sourcing-Manager--Operations_JR2012230?shared_id=31d37800-65d8-44d6-9075-ddc2d0cba75d"},{"jr":"JR2029860","t":"VLSI Integration Engineer","loc":"Tel Aviv","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/VLSI-Integration-Engineer_JR2029860?shared_id=debb0ae3-a997-4dc0-8a94-f1b8a2dedf42"},{"jr":"JR2029951","t":"Physical Design CAD Engineer","loc":"Yokneam","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Physical-Design-CAD-Engineer_JR2029951-1?shared_id=4f44b705-9892-4550-9449-76a92d694637"},{"jr":"JR2029944","t":"DFT ATPG Engineer","loc":"Yokneam","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/DFT-ATPG-Engineer_JR2029944?shared_id=6f841312-36be-4af9-9d1c-7ce087f98454"},{"jr":"JR2029862","t":"Senior VLSI Integration Engineer","loc":"Tel Aviv","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Senior-VLSI-Integration-Engineer_JR2029862?shared_id=262d3c6d-6de3-4550-9390-fb0a1963bdcc"},{"jr":"JR2029955","t":"Physical Design Power Optimization Engineer","loc":"Yokneam","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Physical-Design-Power-Optimization-Engineer_JR2029955?shared_id=4ca85c91-a94d-4cee-a492-7c3a91ace2ce"},{"jr":"JR2016506","t":"Senior Software Engineer","loc":"Ra\u0027anana","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Raanana/Senior-Software-Engineer_JR2016506?shared_id=eab1f2ce-ee46-4fea-8138-3b926fe9faf8"},{"jr":"JR2018051","t":"Senior Software Architect, AI Network","loc":"Ra\u0027anana","area":"Architecture","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Raanana/Senior-Software-Architect--AI-Network_JR2018051?shared_id=d044c946-2f51-4884-be64-5e57ec386d86"},{"jr":"JR2028404","t":"Firmware Engineer","loc":"Tel Aviv","area":"Firmware","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Firmware-Engineer_JR2028404?shared_id=53a6533b-fab3-4fa1-9b1b-f2c0ebf8792d"},{"jr":"JR2026772","t":"Physical Design Backend Engineer","loc":"Tel Aviv","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Physical-Design-Backend-Engineer_JR2026772?shared_id=258f5f97-848a-4619-9053-102e9ab684b5"},{"jr":"JR2022715","t":"Senior Board Design Engineer, Electro Optical","loc":"Yokneam","area":"Hardware \u0026 IC","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Board-Design-Engineer--Electro-Optical_JR2022715?shared_id=7738cc2f-e5bf-4db8-a229-c637a30c97b3"},{"jr":"JR2025935","t":"Software Engineer, NVLink","loc":"Ra\u0027anana","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Raanana/Software-Engineer--NVLink_JR2025935?shared_id=50e7dd79-df1a-493e-96fe-2c44ed28526c"},{"jr":"JR2029715","t":"Senior ASIC Low-Power Integration and AI Engineer","loc":"Tel Aviv","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Senior-ASIC-Low-Power-Integration-and-AI-Engineer_JR2029715?shared_id=6365d45e-6796-4196-9c01-0ecc0b0558c1"},{"jr":"JR2029800","t":"Senior VLSI CAD and AI Automation Engineer","loc":"Yokneam","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-VLSI-CAD-and-AI-Automation-Engineer_JR2029800?shared_id=a47fd885-0ddf-4dfb-8c0b-bd06c1ba1563"},{"jr":"JR2029852","t":"Hardware Architect, Deep Learning GPU and System","loc":"Yokneam","area":"Architecture","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Hardware-Architect--Deep-Learning-GPU-and-System_JR2029852?shared_id=00d79d77-3d5c-4f44-a64f-b677f7f29080"},{"jr":"JR2009084","t":"Senior System Validation Engineer","loc":"Yokneam","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-System-Validation-Engineer_JR2009084?shared_id=a9701d6d-779a-44f7-ada8-6fb826f9af48"},{"jr":"JR2029393","t":"Senior Data Center Infrastructure Technical Lead, NCS","loc":"Yokneam","area":"DevOps \u0026 SRE","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Data-Center-Infrastructure-Technical-Lead--NCS_JR2029393-1?shared_id=0299d22c-0b22-4fb1-b945-088d96236741"},{"jr":"JR2028494","t":"Manager, IC Reliability Labs","loc":"Yokneam","area":"Hardware \u0026 IC","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Manager--IC-Reliability-Labs_JR2028494-1?shared_id=93afc2da-8d79-4303-ba0c-8b5949db0376"},{"jr":"JR2029863","t":"Senior Physical Design Backend Engineer","loc":"Yokneam","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Physical-Design-Backend-Engineer_JR2029863?shared_id=96f808db-5101-4f1f-8ca3-82cde7fe50c3"},{"jr":"JR2030080","t":"Senior Software Engineer, Network System Validation","loc":"Yokneam","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Software-Engineer--Network-System-Validation_JR2030080?shared_id=af48e8c2-2fac-4b91-83e5-454fd0ddad9d"},{"jr":"JR2029869","t":"Senior Chip Design Verification Engineer","loc":"Tel Aviv","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/Senior-Chip-Design-Verification-Engineer_JR2029869?shared_id=e0ca761d-268b-480e-aeb4-3d63df70eb08"},{"jr":"JR2029750","t":"Senior DFT Engineer","loc":"Yokneam","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-DFT-Engineer_JR2029750?shared_id=537dafdb-a668-4500-b9f4-58618a4c057a"},{"jr":"JR2029857","t":"Senior Physical Design Engineer","loc":"Yokneam","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Physical-Design-Engineer_JR2029857?shared_id=6b1c406c-0843-4d0e-b5b3-5c44f6dc21f1"},{"jr":"JR2029049","t":"Senior AI Engineer, Forward Deployed, Palantir Foundry and AIP","loc":"Yokneam","area":"AI \u0026 ML","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-AI-Engineer--Forward-Deployed---Palantir-Foundry-and-AIP_JR2029049?shared_id=a1d807a5-d943-45c1-9193-d92dc6d2d629"},{"jr":"JR2021706","t":"Senior Performance Modeling Engineer","loc":"Yokneam","area":"Software","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Performance-Modeling-Engineer_JR2021706?shared_id=59df718b-e5cc-4113-9e88-872eaccca9d1"},{"jr":"JR1997698","t":"Senior Formal Verification Engineer","loc":"Yokneam","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Senior-Formal-Verification-Engineer_JR1997698?shared_id=649bf55b-eab1-464c-bcba-b6ca817d9135"},{"jr":"JR2019878","t":"Manager, Physical Design Circuit and Signoff CAD","loc":"Yokneam","area":"Chip Design \u0026 VLSI","f":-1,"u":"https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Israel-Yokneam/Manager--Physical-Design-Circuit-and-Signoff-CAD_JR2019878?shared_id=8d66dedf-5dcd-44d6-82bf-a0e0a012837c"}]</script>
+<script>
+(function () {
+  var jobs = JSON.parse(document.getElementById("jobs").textContent);
+  var state = { q: "", area: "All", city: "All" };
+  var main = document.getElementById("main");
+  var countEl = document.getElementById("count");
+  document.getElementById("total").textContent = jobs.length;
+
+  function tally(key) {
+    var m = {};
+    jobs.forEach(function (j) { m[j[key]] = (m[j[key]] || 0) + 1; });
+    return Object.keys(m).sort(function (a, b) { return m[b] - m[a] || a.localeCompare(b); })
+      .map(function (k) { return { name: k, n: m[k] }; });
+  }
+  var areas = tally("area");
+  var cities = tally("loc");
+
+  function chipRow(el, items, key) {
+    var all = [{ name: "All", n: jobs.length }].concat(items);
+    el.innerHTML = "";
+    all.forEach(function (it) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.setAttribute("aria-pressed", String(state[key] === it.name));
+      b.innerHTML = esc(it.name === "All" ? (key === "area" ? "All areas" : "All cities") : it.name) + '<span class="n">' + it.n + "</span>";
+      b.addEventListener("click", function () { state[key] = it.name; render(); });
+      el.appendChild(b);
+    });
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function row(j, showArea, pick) {
+    var meta = '<span>' + esc(j.loc) + "</span>" + (showArea ? "<span>" + esc(j.area) + "</span>" : "") + '<span class="jr">' + esc(j.jr) + "</span>";
+    if (pick) meta = '<span class="tag">Top pick</span>' + meta;
+    return '<li><a class="role" href="' + esc(j.u) + '" target="_blank" rel="noopener">' +
+      '<span class="title">' + esc(j.t) + "</span>" +
+      '<span class="go" aria-hidden="true">Apply</span>' +
+      '<span class="meta">' + meta + "</span></a></li>";
+  }
+
+  function matches(j) {
+    if (state.area !== "All" && j.area !== state.area) return false;
+    if (state.city !== "All" && j.loc !== state.city) return false;
+    if (!state.q) return true;
+    var hay = (j.t + " " + j.jr + " " + j.area + " " + j.loc).toLowerCase();
+    return state.q.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
+  }
+
+  function render() {
+    chipRow(document.getElementById("areas"), areas, "area");
+    chipRow(document.getElementById("cities"), cities, "city");
+    var shown = jobs.filter(matches);
+    var filtered = state.q || state.area !== "All" || state.city !== "All";
+    countEl.textContent = filtered ? shown.length + " of " + jobs.length + " roles" : jobs.length + " open roles";
+    var html = "";
+
+    if (!filtered) {
+      var picks = jobs.filter(function (j) { return j.f >= 0; }).sort(function (a, b) { return a.f - b.f; });
+      html += '<section class="picks"><h2>Top picks <span class="n">' + picks.length + "</span></h2>" +
+        '<p class="sub">Ten roles I think are especially worth a look right now.</p><ul class="list">' +
+        picks.map(function (j) { return row(j, true, true); }).join("") + "</ul></section>";
+    }
+
+    if (!shown.length) {
+      html += '<div class="empty">No roles match your search. <button type="button" id="reset">Clear filters</button></div>';
+    } else {
+      areas.forEach(function (a) {
+        var list = shown.filter(function (j) { return j.area === a.name; })
+          .sort(function (x, y) { return x.t.localeCompare(y.t); });
+        if (!list.length) return;
+        html += "<section><h2>" + esc(a.name) + ' <span class="n">' + list.length + '</span></h2><ul class="list">' +
+          list.map(function (j) { return row(j, false, false); }).join("") + "</ul></section>";
+      });
+    }
+    main.innerHTML = html;
+    var reset = document.getElementById("reset");
+    if (reset) reset.addEventListener("click", function () {
+      state = { q: "", area: "All", city: "All" };
+      document.getElementById("q").value = "";
+      render();
+    });
+  }
+
+  document.getElementById("q").addEventListener("input", function (e) {
+    state.q = e.target.value.trim();
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
